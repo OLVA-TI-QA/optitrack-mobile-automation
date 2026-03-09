@@ -1,0 +1,10 @@
+
+# Playwright
+node_modules/
+/test-results/
+/blob-report/
+
+/generated/prisma
+
+.DS_Store
+dist/

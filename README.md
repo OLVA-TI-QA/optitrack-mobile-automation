@@ -105,7 +105,19 @@ appium
 ```
 
 ### 4. Ejecutar en modo APK
-Si usarás el APK del proyecto:
+Caso simple, usando los valores por defecto del proyecto:
+
+```bash
+npm run test:android
+```
+
+Eso funciona si tu entorno coincide con la configuración default:
+- `APP_SOURCE=apk`
+- `DEVICE_NAME=Android Emulator`
+- `PLATFORM_VERSION=16`
+- `APP_PATH=apps/optitrack.apk`
+
+Si quieres ejecutar con un emulador específico, por ejemplo `Medium_Phone`, primero debes tener un AVD creado con ese nombre y con Android 16. En ese caso puedes sobrescribir las variables:
 
 ```bash
 export APP_SOURCE="apk"
@@ -184,7 +196,19 @@ appium
 ```
 
 ### 4. Ejecutar en modo APK
-En PowerShell:
+Caso simple, usando los valores por defecto del proyecto:
+
+```powershell
+npm run test:android
+```
+
+Eso funciona si tu entorno coincide con la configuración default:
+- `APP_SOURCE=apk`
+- `DEVICE_NAME=Android Emulator`
+- `PLATFORM_VERSION=16`
+- `APP_PATH=apps/optitrack.apk`
+
+Si quieres ejecutar con un emulador específico, por ejemplo `Medium_Phone`, primero debes tener un AVD creado con ese nombre y con Android 16. En PowerShell las variables se definen así:
 
 ```powershell
 $env:APP_SOURCE="apk"
@@ -283,3 +307,4 @@ npm run test:smoke
 - Si usas modo `apk`, asegúrate de tener `apps/optitrack.apk`.
 - Si usas modo `installed`, asegúrate de que la app exista en el emulador o dispositivo.
 - Cada integrante puede usar un emulador distinto si configura correctamente `DEVICE_NAME`.
+- Si documentas o reutilizas comandos con `DEVICE_NAME=Medium_Phone`, ese emulador debe existir exactamente con ese nombre en la máquina donde se ejecuta la suite.

@@ -3,9 +3,8 @@
 Proyecto de automatización mobile con Appium 2, TypeScript y WebdriverIO.
 
 ## Patrones aplicados
-- Screen Object Model
+- Page Object Model adaptado a mobile mediante Screen Objects
 - Base Screen
-- Flow Pattern
 - Factory Pattern
 - Builder Pattern
 

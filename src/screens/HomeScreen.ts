@@ -4,23 +4,32 @@ const APP_ID = 'com.olvati.optitrack2022:id';
 const HOME_ACTIVITY = '.ui.view.BottomNavigationActivity';
 
 class HomeScreen extends BaseScreen {
-  get rootLayout() {
+  private get rootLayout() {
     return $(`id=${APP_ID}/root_layout`);
   }
 
-  async estaEnHome(timeout = 10000): Promise<boolean> {
-    if (await this.isDisplayed(this.rootLayout)) {
-      return true;
-    }
+  private get toolbarTitle() {
+    return $(`id=${APP_ID}/textToolbar`);
+  }
 
+  async estaEnHome(timeout = 20000): Promise<boolean> {
     try {
       await browser.waitUntil(
         async () => {
           const currentActivity = await browser.execute('mobile: getCurrentActivity');
-          return String(currentActivity).endsWith(HOME_ACTIVITY);
+          if (!String(currentActivity).endsWith(HOME_ACTIVITY)) {
+            return false;
+          }
+
+          if (await this.isDisplayed(this.rootLayout)) {
+            return true;
+          }
+
+          return await this.isDisplayed(this.toolbarTitle);
         },
         { timeout, interval: 500 }
       );
+
       return true;
     } catch {
       return false;

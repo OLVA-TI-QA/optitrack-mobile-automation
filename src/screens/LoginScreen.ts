@@ -4,19 +4,18 @@ const APP_ID = 'com.olvati.optitrack2022:id';
 const LOGIN_ACTIVITY = '.ui.view.LoginActivity';
 
 class LoginScreen extends BaseScreen {
-  get txtUsuario() {
+  private get txtUsuario() {
     return $(`id=${APP_ID}/username`);
   }
 
-  get txtPassword() {
+  private get txtPassword() {
     return $(`id=${APP_ID}/password`);
   }
 
-  get btnIngresar() {
+  private get btnIngresar() {
     return $(`id=${APP_ID}/btLogin`);
   }
 
-  // Ajustar cuando tengan el identificador real del mensaje de error.
   get lblError() {
     return $('//*[@text="Credenciales inválidas" or contains(@text,"incorrecta") or contains(@text,"no existe")]');
   }
@@ -34,19 +33,19 @@ class LoginScreen extends BaseScreen {
     }
   }
 
-  async ingresarUsuario(usuario: string) {
+  async ingresarUsuario(usuario: string): Promise<void> {
     await this.clearAndType(this.txtUsuario, usuario);
   }
 
-  async ingresarPassword(password: string) {
+  async ingresarPassword(password: string): Promise<void> {
     await this.clearAndType(this.txtPassword, password);
   }
 
-  async tapIngresar() {
+  async tapIngresar(): Promise<void> {
     await this.click(this.btnIngresar);
   }
 
-  async login(usuario: string, password: string) {
+  async login(usuario: string, password: string): Promise<void> {
     await this.ingresarUsuario(usuario);
     await this.ingresarPassword(password);
     await this.tapIngresar();
